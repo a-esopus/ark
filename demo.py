@@ -1,3 +1,7 @@
+from flask import request
+import sqlite3
+
+
 def calc(a, b):
     if a == 1:
         if b == 2:
@@ -17,3 +21,9 @@ def get_user():
 if __name__ == "__main__":
     calc(1, 0)
     get_user()
+
+def unsafe_query():
+    user_input = request.args.get("name")
+    sql = f"SELECT * FROM user WHERE name = '{user_input}'"
+    conn = sqlite3.connect("test.db")
+    conn.execute(sql)
