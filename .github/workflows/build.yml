@@ -30,3 +30,6 @@ jobs:
           args: >
             -Dsonar.organization=fwork
             -Dsonar.projectKey=fwork_work
+            -Dsonar.sources=.
+            -Dsonar.python.version=3.11
+            -Dsonar.sourceEncoding=UTF-8
